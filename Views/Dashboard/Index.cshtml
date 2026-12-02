@@ -1,0 +1,115 @@
+﻿@model PartnerPortal.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Partner Dashboard";
+}
+
+<h2 class="mb-4">Partner Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Total Learners</h5>
+                <p class="card-text display-6">@ViewBag.TotalLearners</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Total Documents</h5>
+                <p class="card-text display-6">@ViewBag.TotalDocuments</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>Add Learner</h4>
+<form asp-action="AddLearner" method="post" class="row g-3 mb-4">
+    <div class="col-md-2">
+        <input name="FirstName" class="form-control" placeholder="First Name" required />
+    </div>
+    <div class="col-md-2">
+        <input name="LastName" class="form-control" placeholder="Last Name" required />
+    </div>
+    <div class="col-md-3">
+        <input name="Email" type="email" class="form-control" placeholder="Email" required />
+    </div>
+    <div class="col-md-2">
+        <input name="Dob" type="date" class="form-control" />
+    </div>
+    <div class="col-md-2">
+        <input name="Course" class="form-control" placeholder="Course" required />
+    </div>
+    <div class="col-md-1">
+        <button type="submit" class="btn btn-primary w-100">Add</button>
+    </div>
+</form>
+
+<h4>Learners</h4>
+<a asp-action="DownloadLearnersCsv" class="btn btn-success mb-2">Download CSV</a>
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>DOB</th>
+            <th>Course</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var learner in Model.Learners)
+        {
+            <tr>
+                <td>@learner.FirstName</td>
+                <td>@learner.LastName</td>
+                <td>@learner.Email</td>
+                <td>@learner.Dob?.ToString("yyyy-MM-dd")</td>
+                <td>@learner.Course</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4>Upload Document</h4>
+<form asp-action="UploadDocument" method="post" enctype="multipart/form-data" class="mb-4 row g-2">
+    <div class="col-md-4">
+        <input name="title" class="form-control" placeholder="Document Title" required />
+    </div>
+    <div class="col-md-4">
+        <input type="file" name="file" class="form-control" required />
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary">Upload</button>
+    </div>
+</form>
+
+<h4>Documents</h4>
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Title</th>
+            <th>Download</th>
+            <th>Date</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var doc in Model.Documents)
+        {
+            <tr>
+                <td>@doc.Title</td>
+                <td><a href="@doc.FilePath" target="_blank" class="btn btn-sm btn-info">Download</a></td>
+                <td>@doc.UploadedAt.ToString("yyyy-MM-dd")</td>
+                <td>
+                    <form asp-action="DeleteDocument" method="post" onsubmit="return confirm('Are you sure?');">
+                        <input type="hidden" name="id" value="@doc.Id" />
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

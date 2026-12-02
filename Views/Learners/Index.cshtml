@@ -1,0 +1,20 @@
+﻿@foreach (var l in Model.Learners ?? Enumerable.Empty<Learner>())
+{
+    <tr>
+        <td>@l.FirstName</td>
+        <td>@l.LastName</td>
+        <td>@l.Email</td>
+        <td>@l.Dob?.ToString("yyyy-MM-dd")</td>
+        <td>@l.Course</td>
+        <td>@l.CreatedAt.ToString("yyyy-MM-dd")</td>
+    </tr>
+}
+
+@foreach (var d in Model.Documents ?? Enumerable.Empty<Document>())
+{
+    <tr>
+        <td>@d.Title</td>
+        <td><a href="@d.FilePath" target="_blank">Download</a></td>
+        <td>@d.UploadedAt.ToString("yyyy-MM-dd")</td>
+    </tr>
+}
